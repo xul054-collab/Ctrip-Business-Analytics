@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<style>
+@page { size: A4; margin: 14mm 15mm 13mm 15mm; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: "Noto Sans CJK SC", "Liberation Sans", sans-serif; font-size: 9.6pt; line-height: 1.6; color: #191919; }
+.kicker { font-size: 8.8pt; color: #257de0; font-weight: 700; letter-spacing: .5px; }
+h1 { font-size: 19pt; line-height: 1.3; margin: 3pt 0 2pt; }
+.sub { font-size: 10.5pt; color: #444; }
+.meta { font-size: 8.4pt; color: #666; margin-top: 5pt; padding-bottom: 7pt; border-bottom: 1.5pt solid #191919; }
+h2 { break-after: avoid; font-size: 12.5pt; margin: 13pt 0 5pt; padding-left: 7pt; border-left: 3.5pt solid #257de0; line-height: 1.3; break-after: avoid; }
+h3 { font-size: 10.3pt; margin: 8pt 0 3pt; break-after: avoid; }
+p { margin: 3pt 0; text-align: justify; }
+.box { background: #f3f7fd; border: 0.8pt solid #cfe0f6; border-radius: 4pt; padding: 8pt 11pt; margin: 8pt 0; }
+.box ol { padding-left: 15pt; }
+.box li { margin: 3pt 0; }
+b.hl { color: #1a5fb4; }
+table { width: 100%; border-collapse: collapse; margin: 5pt 0; font-size: 8.7pt; } tr { break-inside: avoid; }
+th { background: #eef1f5; text-align: left; font-weight: 700; }
+th, td { border: 0.6pt solid #d4d8de; padding: 3pt 5pt; vertical-align: top; }
+td.n { text-align: right; white-space: nowrap; }
+.charts { display: flex; gap: 10pt; margin: 6pt 0; break-inside: avoid; }
+.charts figure { flex: 1; }
+.charts img { width: 100%; display: block; }
+figcaption { font-size: 7.8pt; color: #666; margin-top: 1pt; }
+.note { font-size: 8pt; color: #666; }
+pre { font-family: "Liberation Mono", "Noto Sans Mono CJK SC", monospace; font-size: 7.6pt; line-height: 1.42; background: #f6f6f6; border: 0.6pt solid #ddd; border-radius: 3pt; padding: 6pt 8pt; margin: 5pt 0; white-space: pre-wrap; }
+.wire { border: 0.8pt solid #bbb; border-radius: 4pt; padding: 6pt; margin: 6pt 0; break-inside: avoid; font-size: 8.2pt; }
+.wire .lab { font-size: 7.6pt; color: #888; margin-bottom: 3pt; }
+.wrow { display: flex; gap: 5pt; margin-bottom: 5pt; }
+.wrow div { flex: 1; border: 0.6pt dashed #9bbbe6; background: #f7faff; border-radius: 3pt; padding: 4pt 5pt; min-height: 30pt; }
+.wrow div b { display: block; font-size: 8.2pt; }
+.wrow div span { color: #666; font-size: 7.6pt; }
+.src { font-size: 7.3pt; line-height: 1.35; color: #444; }
+.src li { margin: 1.5pt 0; word-break: break-all; }
+.pb { break-before: page; }
+</style>
+
+<style>@media screen { body { max-width: 880px; margin: 28px auto; padding: 0 18px; } }</style></head><body>
+<div class="kicker">作品集｜应聘岗位：携程集团 · 商业数据分析（2027 届秋招，上海）</div>
+<h1>增速换挡期的携程：收入拆解、异常诊断与季度预测</h1>
+<div class="sub">指标监控 · 异常识别与归因 · 预测模型回测 · 目标拆解 · 入境游专题</div>
+<div class="meta">刘轩宇｜加州大学圣地亚哥分校 经济学学士（预计 2027 年 3 月毕业）｜xul035@126.com｜作品集：xul054-collab.github.io<br>
+数据截至 2026 年 12 月｜全部来自携程季度财报及媒体报道｜分析流程：CSV → SQLite → SQL → Python（回测与出图）｜第 5–6 节的监控与专题方案为分析框架，未使用任何内部数据</div>
+
+<h2>一页结论</h2>
+<p>我用携程公开的季度财报回答一个问题：<b>2026 年二季度起收入增速从 17% 骤降到 5% 左右，这是一次性冲击还是趋势变化？哪些业务在拖累、哪些还在增长？数据团队应该怎样及早发现、怎样预估下一季？</b></p>
+<div class="box"><ol>
+<li><b>异常识别：</b>以 2024Q2–2026Q1 共 8 个季度为基准，收入同比均值 17.3%、标准差 3.2 个百分点；2026Q2、Q3 同比分别为 5.5% 和 5.0%，低于均值 3.6 和 3.8 个标准差，属于明确的结构性变化，而不是正常波动（本人计算）。</li>
+<li><b>归因：</b>2026Q3 收入同比 +5.0%，住宿预订贡献 +2.68 个百分点、超过一半，旅游度假 +1.24，交通票务 −0.45 是唯一拖累。和 Q1 相比，四条业务线同比全部放缓，其中旅游度假最有韧性（16.2% → 14.2%），交通票务从 12.6% 转为 −1.3%（S1、S7，本人 SQL 计算）。</li>
+<li><b>原因：</b>公司把放缓归于能源价格高企、地缘因素，以及针对合规框架变化的运营调整（S7）。2026 年 7 月，市场监管总局对携程罚没 51.79 亿元，导致 Q2 净亏损 24 亿元，但不计处罚净利润为 27 亿元；罚款是一次性的，增速放缓却持续到了 Q3（S8）。</li>
+<li><b>预测：</b>我用 2025Q1–2026Q3 共 7 个季度做滚动回测，比较 4 种季度预测方法。“去年同季 × 上季同比”误差最小（MAPE 3.7%）；依赖长期趋势的回归模型在增速突变后误差升到 14.2%。按最优方法，2026Q4 收入预测约 161 亿元，同比约 +5%，4 种方法的区间为 154–171 亿元。</li>
+<li><b>机会：</b>增长重心在国际化和入境游。2026Q1 入境游预订同比增长约 90%，海外平台目前占集团收入的高个位数百分比，管理层预计 2027 年超过 20%（S2、S7）。建议：监控体系加入节假日对齐与结构变化检测；按“间夜 × 房价 × 佣金率”拆解住宿目标；把入境游作为重点专题持续跟踪。</li>
+</ol></div>
+
+<h3>JD 与本作品对应关系</h3>
+<table>
+<tr><th style="width:38%">JD 内容</th><th>本作品对应章节</th></tr>
+<tr><td>1. 监控和分析大数据，识别关键影响因素，构建预测模型</td><td>第 2 节同比增速监控；第 3 节影响因素归因；第 4 节 4 种预测模型滚动回测</td></tr>
+<tr><td>2. 识别运营结果中的异常，深入分析，发现隐性问题和机会</td><td>第 2 节异常识别（z 值）；第 3 节业务拆解；第 6 节入境游机会</td></tr>
+<tr><td>3. 专题分析，协助目标拆解和预估，为决策提供数据支持</td><td>第 4 节季度预估；第 5 节收入目标拆解树与监控方案；第 7 节建议</td></tr>
+<tr><td>统计学、经济学背景；逻辑思维与系统分析</td><td>经济学，高阶计量经济学 A+；回测设计、标准差与 z 值、贡献度分解</td></tr>
+<tr><td>Python / SQL / Excel 等工具，熟悉数据库</td><td>SQL（窗口函数 LAG、CTE、子查询）；Python 回测与出图；附录查询</td></tr>
+<tr><td>报告撰写与呈现；把复杂分析转化为业务建议</td><td>本作品本身；第 7 节可执行建议及衡量方式</td></tr>
+</table>
+
+<h2>1. 业务结构：住宿和交通是基本盘</h2>
+<div class="charts" style="display:block"><figure><img src="charts/c1_quarterly.png"><figcaption>数据：携程季度财报（S1、S5、S7、S8、S9）；2023Q1–2024Q4 中未单独查到的季度，由 Fintel 的 TTM 收入序列反推（S10），并与已公布季度核对，误差在 0.1 亿元以内。</figcaption></figure></div>
+<div class="charts">
+<figure><img src="charts/c6_mix.png"><figcaption>数据：2025 年全年业绩（S5）。占比按四大业务合计计算。</figcaption></figure>
+<figure>
+<table style="margin-top:0">
+<tr><th>2026Q3 关键指标</th><th>数值</th></tr>
+<tr><td>净营业收入</td><td class="n">192.53 亿元，+5%</td></tr>
+<tr><td>毛利率</td><td class="n">81.1%，同比 −0.6 pp</td></tr>
+<tr><td>经调整 EBITDA</td><td class="n">63.43 亿元，利润率 33%</td></tr>
+<tr><td>销售及营销费用</td><td class="n">46.33 亿元，+11%，占收入 24%</td></tr>
+<tr><td>产品研发费用</td><td class="n">42.34 亿元，+4%，占收入 22%</td></tr>
+<tr><td>国内酒店收入</td><td class="n">同比中低个位数下滑</td></tr>
+</table>
+<figcaption>数据：S2、S3。</figcaption>
+</figure>
+</div>
+<p><b>解读：</b>收入有明显的季节性，三季度（暑期）是全年高点，所以必须用<b>同比</b>而不是环比判断趋势。2025 年住宿和交通合计占四大业务收入的 87%，两者的变化基本决定了大盘。另一个信号是费用：2025 年销售及营销费用增长 25%，高于收入增速 17%（S6）；2026Q3 销售费用仍增长 11%，高于收入增速 5%，获客和全球扩张的投入在加大。</p>
+
+<h2>2. 异常识别：增速下台阶</h2>
+<div class="charts">
+<figure><img src="charts/c2_yoy_monitor.png"><figcaption>计算：本人 SQL（附录查询 1）与 Python。基准期为 2024Q2–2026Q1；2024Q1 同比受低基数影响，未纳入基准。</figcaption></figure>
+<figure><img src="charts/c4_segment_slowdown.png"><figcaption>数据：2026Q1（S7）与 Q3（S1、S2）分业务收入同比。</figcaption></figure>
+</div>
+<p><b>判断方法：</b>8 个季度的同比集中在 13.6%–23.5% 之间，均值 17.3%、标准差 3.2 个百分点。2026Q2 同比降到 5.5%，z 值为 −3.6；Q3 再次落在 5.0%，z 值为 −3.8。<b>连续两个季度都在 2 个标准差之外，说明不是单季噪声，而是增长中枢下移。</b>在内部监控中，这一类变化应该在订单和间夜层面提前几周被识别出来，而不是等到季报。</p>
+<p><b>放缓是全面的：</b>四条业务线的同比从 Q1 到 Q3 全部下降。下降最多的是交通票务（12.6% → −1.3%），公司解释为燃油附加费上行、航司分销政策调整及火车票新规（S2）；住宿从 17.3% 降到 6.1%，其中国际酒店仍是拉动，国内酒店收入已经同比下滑（S2）。旅游度假只降了 2 个百分点，受益于海外业务拓展和定制游需求（S1）。</p>
+
+<h2>3. 归因：谁在贡献增长，谁在拖累</h2>
+<div class="charts">
+<figure><img src="charts/c3_contribution.png"><figcaption>计算：本人 SQL（附录查询 2）。2025Q3 分业务收入由 2026Q3 收入和同比增速倒推，“其他”为差额。</figcaption></figure>
+<figure>
+<table style="margin-top:0">
+<tr><th>2026Q2 利润变化</th><th>金额（亿元）</th></tr>
+<tr><td>净利润（含处罚）</td><td class="n">−24</td></tr>
+<tr><td>反垄断罚没款</td><td class="n">51.79</td></tr>
+<tr><td>其中：没收违法所得</td><td class="n">16.58</td></tr>
+<tr><td>其中：罚款</td><td class="n">35.21</td></tr>
+<tr><td>不计处罚的净利润（公司口径）</td><td class="n">27</td></tr>
+<tr><td>经调整 EBITDA（上年同期 49）</td><td class="n">46</td></tr>
+</table>
+<figcaption>数据：S8。住宿收入同比 +6%，剔除处罚相关的收入抵减后为 +8%。</figcaption>
+</figure>
+</div>
+<p><b>结论：</b>2026Q3 收入增长的 5.0 个百分点里，住宿贡献 2.68、旅游度假 1.24、其他 1.15、商旅 0.36，交通拖累 0.45。<b>区分一次性因素和持续因素</b>是归因的关键：罚没款只影响 Q2 利润，属于一次性因素；而 Q2、Q3 的收入放缓、交通票务转负、国内酒店下滑都是持续性的，经调整 EBITDA 也从 49 亿元降到 46 亿元（S8），这才是后续需要跟踪的部分。</p>
+
+<h2>4. 预测模型：季度收入预估与滚动回测</h2>
+<p>JD 要求“构建预测模型”和“协助目标预估”。我用 2023Q1–2026Q3 共 15 个季度，比较 4 种简单、可解释的季度预测方法。每次预测只用该季度之前的数据（滚动起点），避免用到未来信息。</p>
+<div class="charts">
+<figure><img src="charts/c5_backtest.png"><figcaption>计算：本人 Python（forecast.py）。2026Q4 为预测值。</figcaption></figure>
+<figure>
+<table style="margin-top:0">
+<tr><th>方法</th><th>整体 MAPE</th><th>平稳期</th><th>放缓期</th></tr>
+<tr><td>去年同季</td><td class="n">11.9%</td><td class="n">14.6%</td><td class="n">5.0%</td></tr>
+<tr><td>去年同季 × 近 4 季增速</td><td class="n">4.1%</td><td class="n"><b>1.7%</b></td><td class="n">10.1%</td></tr>
+<tr><td><b>去年同季 × 上季同比</b></td><td class="n"><b>3.7%</b></td><td class="n">2.9%</td><td class="n">5.7%</td></tr>
+<tr><td>趋势 + 季节回归</td><td class="n">6.3%</td><td class="n">3.1%</td><td class="n">14.2%</td></tr>
+</table>
+<figcaption>平稳期：2025Q1–2026Q1；放缓期：2026Q2–Q3。MAPE 为平均绝对百分比误差。</figcaption>
+</figure>
+</div>
+<p><b>发现：</b>增长平稳时，用长期增速的方法最准（误差 1.7%）；但增速突变后，这些方法会持续高估，回归模型对 Q3 的预测高出 24 亿元。“去年同季 × 上季同比”能更快吸收最新变化，整体误差最小。<b>启示：预测模型要和第 2 节的异常监控配合使用：一旦检测到增速断点，就应该切换到对近期更敏感的方法，或用业务假设人工修正。</b></p>
+<table>
+<tr><th>2026Q4 预测</th><th>去年同季</th><th>去年同季 × 上季同比（主预测）</th><th>趋势 + 季节回归</th><th>去年同季 × 近 4 季增速</th></tr>
+<tr><td>收入（亿元）</td><td class="n">153.8</td><td class="n"><b>161.4</b></td><td class="n">169.0</td><td class="n">171.1</td></tr>
+<tr><td>对应同比</td><td class="n">0.0%</td><td class="n"><b>+5.0%</b></td><td class="n">+9.9%</td><td class="n">+11.3%</td></tr>
+</table>
+<p class="note">说明：样本只有 15 个季度，且包含疫情后恢复期，预测只用于展示方法；实际预估应结合订单、间夜等更高频的领先指标，以及公司指引。</p>
+
+<div style="break-inside:avoid"><h2>5. 目标拆解与监控方案</h2>
+<h3>5.1 收入目标拆解树</h3>
+<table>
+<tr><th style="width:18%">层级</th><th style="width:42%">拆解</th><th>可以回答的问题</th></tr>
+<tr><td>集团收入</td><td>住宿 + 交通 + 旅游度假 + 商旅 + 其他</td><td>哪条业务线偏离目标（第 3 节方法）</td></tr>
+<tr><td>住宿预订</td><td>间夜量 × 平均房价（ADR）× 佣金率；再按国内 / 出境 / 入境 / 海外平台拆</td><td>放缓来自量、价还是变现率？国内酒店下滑是量少了还是佣金率变了？</td></tr>
+<tr><td>交通票务</td><td>出票张数 × 单票收入；按机票 / 火车票 / 国内 / 国际拆</td><td>燃油附加费上涨压低出行，还是分销政策压低单票收入？</td></tr>
+<tr><td>入境游</td><td>入境游客数 × 人均订单数 × 客单价；按客源市场、城市等级拆</td><td>增长来自新客源市场，还是老客户更多下单？</td></tr>
+</table></div>
+<h3>5.2 监控规则（示意）</h3>
+<table>
+<tr><th>规则</th><th>做法</th><th>为什么</th></tr>
+<tr><td>节假日对齐的同比</td><td>按“节前第 N 天”对齐春节、国庆等假期再算同比，而不是按自然日</td><td>节假日每年日期不同，按自然日比会产生假异常</td></tr>
+<tr><td>波动阈值</td><td>日订单、间夜偏离近 8 周同期均值超过 3 个标准差即预警，并自动按业务线、城市、客源市场下钻</td><td>对应第 2 节方法，把季度发现前移到日 / 周</td></tr>
+<tr><td>结构变化检测</td><td>连续 2 周以上落在阈值外，标记为“结构变化”，提示预测模型切换方法</td><td>对应第 4 节：增速断点后趋势模型会持续高估</td></tr>
+</table>
+<pre>-- 节假日对齐的间夜同比（表结构为示意）
+WITH aligned AS (
+  SELECT h.holiday_name, h.year, o.checkin_date,
+         julianday(o.checkin_date) - julianday(h.start_date) AS day_offset,   -- 相对假期首日的天数
+         SUM(o.room_nights) AS room_nights
+  FROM fact_hotel_order o
+  JOIN dim_holiday h ON o.checkin_date BETWEEN DATE(h.start_date, '-14 day') AND h.end_date
+  GROUP BY h.holiday_name, h.year, o.checkin_date
+)
+SELECT c.holiday_name, c.day_offset, c.room_nights, p.room_nights AS last_year,
+       ROUND(1.0 * c.room_nights / p.room_nights - 1, 3) AS yoy
+FROM aligned c
+JOIN aligned p ON p.holiday_name = c.holiday_name AND p.year = c.year - 1 AND p.day_offset = c.day_offset
+WHERE c.year = 2026
+ORDER BY c.holiday_name, c.day_offset;</pre>
+
+<h2>6. 专题：入境游与国际化，增长的下一站</h2>
+<table>
+<tr><th>公开信号</th><th>数值</th><th>来源</th></tr>
+<tr><td>2025 年服务入境旅客</td><td class="n">约 2000 万人次</td><td>S5、S12</td></tr>
+<tr><td>2026Q1 入境游预订同比 / 国际平台预订同比</td><td class="n">约 +90% / 约 +65%</td><td>S7</td></tr>
+<tr><td>2026Q1 入境游客平均停留时长</td><td class="n">5.1 天，同比 +11%；欧美游客约占 25%</td><td>S7</td></tr>
+<tr><td>2026 年上半年入境游订单同比</td><td class="n">+95%</td><td>S8</td></tr>
+<tr><td>上半年承接入境订单的酒店数量同比（三 / 四 / 五线城市）</td><td class="n">+38.3% / +46.2% / +47.9%（平台整体 +33.6%）</td><td>S8</td></tr>
+<tr><td>海外平台占集团收入</td><td class="n">高个位数百分比，管理层预计 2027 年超过 20%</td><td>S2</td></tr>
+</table>
+<p><b>为什么重要：</b>国内酒店和交通在放缓，而入境游和海外平台仍在高速增长。如果海外平台占比真的从高个位数升到 20% 以上，它将成为对冲国内放缓的主要力量。</p>
+<p><b>专题分析方案：</b>① 把入境订单按“游客数 × 人均订单 × 客单价”拆解，判断增长来自新客源还是复购；② 对“首次获得入境订单的酒店”做按月分组的留存分析，看入境需求在低线城市是否可持续，还是一次性的；③ 对比入境游客和国内游客在同一酒店的房价与取消率，评估入境订单对酒店的真实价值；④ 跟踪海外平台扣除可变成本后的单位经济（管理层称亚太核心市场已转正，S2）。</p>
+
+<div style="break-inside:avoid"><h2>7. 建议</h2>
+<table>
+<tr><th style="width:26%">建议</th><th>依据</th><th style="width:28%">怎么衡量</th></tr>
+<tr><td><b>1. 监控体系加入结构变化检测</b></td><td>增速连续两季低于均值 3 个标准差以上（第 2 节）</td><td>预警提前量：比季报早几周发现</td></tr>
+<tr><td><b>2. 预测模型按状态切换</b></td><td>增速突变后，趋势模型误差从 3.1% 升到 14.2%（第 4 节）</td><td>滚动回测 MAPE</td></tr>
+<tr><td><b>3. 拆解国内酒店的量、价和佣金率</b></td><td>住宿是最大贡献来源，但国内酒店收入已同比下滑（S2）</td><td>间夜、ADR、佣金率各自的同比</td></tr>
+<tr><td><b>4. 单独跟踪交通票务的单票收入</b></td><td>交通是唯一负增长的业务（S1、S2），需要区分出行需求和分销政策的影响</td><td>出票量同比与单票收入同比</td></tr>
+<tr><td><b>5. 入境游做成常态化专题</b></td><td>入境订单 +95%，低线城市酒店增长更快（S8）</td><td>新获单酒店的留存率、入境客单价</td></tr>
+</table></div>
+<p><b>主要风险：</b>① 合规整改后平台经营规则调整，对国内酒店业务的影响可能持续；② 销售及营销费用增速持续高于收入增速（S3、S6），利润率承压；③ 海外扩张面临国内同业和海外平台的双重竞争（S6）。</p>
+
+<h2>8. 数据、方法与局限</h2>
+<p><b>流程：</b>公开数据整理为 5 张 CSV 表 → Python 导入 SQLite → SQL 计算同比、贡献度与业务占比 → Python 做滚动回测、z 值和出图。</p>
+<pre>-- 附录查询 1：季度收入同比（LAG 窗口函数，滞后 4 个季度）
+WITH q AS (
+  SELECT quarter, revenue_100m, LAG(revenue_100m, 4) OVER (ORDER BY quarter) AS rev_ly
+  FROM quarterly_revenue
+)
+SELECT quarter, revenue_100m, ROUND(100.0 * (revenue_100m / rev_ly - 1), 1) AS yoy_pct
+FROM q WHERE rev_ly IS NOT NULL;</pre>
+<p><b>局限：</b>① 部分季度收入由 TTM 序列反推，2026Q1 等季度取财报约数，存在 ±0.2 亿元的误差；② 2025Q3 分业务收入由同比增速倒推，“其他”为差额；③ 样本只有 15 个季度，预测模型只用于展示方法；④ 第 5–6 节的拆解、监控规则和 SQL 为分析方案，表结构为本人假设；⑤ 2026Q2 收入包含处罚相关的收入抵减，同比略被低估。</p>
+
+<h2>数据来源</h2>
+<ol class="src">
+<li>S1 格隆汇（新浪转载）：携程 2026 年第三季度业绩公告：https://cj.sina.com.cn/articles/view/5115326071/130e5ae77020035a20；新京报：https://www.bjnews.com.cn/detail/1796185760129187.html</li>
+<li>S2 证券之星·公司研究室：携程 Q3 业绩与管理层表态（毛利率、国内酒店、海外平台占比）：https://wap.stockstar.com/detail/IG2026120300021972</li>
+<li>S3 金吾财讯（证券之星）：携程 2026Q3 费用明细：https://wap.stockstar.com/detail/IG2026120200006513</li>
+<li>S4 中国证券报：携程三季度入境游预订量高双位数增长：https://www.cs.com.cn/ssgs/07/2026/12/02/detail_2026120210056164.html</li>
+<li>S5 智通财经（证券之星）：携程 2025 全年业绩：https://wap.stockstar.com/detail/IG2026022600001724；DoNews：https://www.donews.com/news/detail/1/6440066.html</li>
+<li>S6 观察者网：携程 2025 年销售及营销费用增速：https://www.guancha.cn/qiche/2026_02_26_808098.shtml</li>
+<li>S7 中国证券报（东方财富转载）：携程 2026 年一季度业绩：https://finance.eastmoney.com/a/202606293786510120.html</li>
+<li>S8 新经济 IPO（新浪转载）：携程 2026 年第二季度财报：https://t.cj.sina.com.cn/articles/view/6941699774/19dc1eebe019017id6；虎嗅（罚没款构成）：https://www.huxiu.com/article/4891712.html</li>
+<li>S9 财华社：携程 2025 年一季度业绩（138.50 亿元）：https://www.finet.hk/newscenter/print_content/682c13b15a7712489d4f4e77</li>
+<li>S10 Fintel：Trip.com Group 收入 TTM 序列（人民币百万元）：https://fintel.io/is/de/clvb</li>
+<li>S11 Stock Analysis：Trip.com 2024Q3、2025Q2 季度收入：https://stockanalysis.com/quote/lon/0I50/revenue；https://stockanalysis.com/quote/bkk/TRIPCOM80/revenue</li>
+<li>S12 同花顺：携程 2025 年入境游服务数据：https://stock.10jqka.com.cn/20260226/c674930936.shtml</li>
+</ol>
+
+</body></html>
